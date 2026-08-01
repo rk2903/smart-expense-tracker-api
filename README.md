@@ -1,5 +1,4 @@
 Smart Expense Tracker API
-Smart Expense Tracker API
 
 A simple REST API built with FastAPI to manage personal expenses. Data is stored locally in a JSON file — no database required.
 
@@ -50,31 +49,59 @@ All dependencies are listed in `requirements.txt`.
 ---
 
 ## 💾 Installation (exact commands)
-Run these commands from the project root. These were tested on Windows and should work on other platforms with the equivalent shell commands.
 
-Windows PowerShell:
+These commands install the project from scratch. Start in the directory where you want to clone the repository.
+
+1) Clone the repository:
+
+```bash
+git clone https://github.com/your-username/smart-expense-tracker-api.git
+cd smart-expense-tracker-api
+```
+
+2) Create the virtual environment:
+
+- Windows PowerShell:
 
 ```powershell
 python -m venv venv
-.\venv\Scripts\Activate.ps1   # PowerShell activate
-python -m pip install --upgrade pip
-python -m pip install -r requirements.txt
 ```
 
-Windows (cmd.exe):
+- Windows cmd.exe:
 
 ```cmd
 python -m venv venv
-venv\Scripts\activate.bat
-python -m pip install --upgrade pip
-python -m pip install -r requirements.txt
 ```
 
-macOS / Linux (bash/zsh):
+- macOS / Linux (bash/zsh):
 
 ```bash
 python3 -m venv venv
+```
+
+3) Activate the virtual environment:
+
+- Windows PowerShell:
+
+```powershell
+.\venv\Scripts\Activate.ps1
+```
+
+- Windows cmd.exe:
+
+```cmd
+venv\Scripts\activate.bat
+```
+
+- macOS / Linux (bash/zsh):
+
+```bash
 source venv/bin/activate
+```
+
+4) Upgrade pip and install dependencies:
+
+```bash
 python -m pip install --upgrade pip
 python -m pip install -r requirements.txt
 ```
@@ -83,38 +110,46 @@ python -m pip install -r requirements.txt
 
 ## ▶️ Run the API (exact commands)
 
-There are two equivalent ways to run the app in this repository: using the original `app` package or the `src.app` package. Use one of the commands below.
+Start the server after dependencies are installed and the virtual environment is activated.
 
-Recommended (uses `src.app`):
+Recommended command:
 
-```powershell
-# start on port 8001 to avoid collisions on some machines
+```bash
 python -m uvicorn src.app.main:app --reload --port 8001
 ```
 
-Alternate (original package layout):
+Alternate command using the original package layout:
 
-```powershell
+```bash
 python -m uvicorn app.main:app --reload --port 8000
 ```
 
-If `uvicorn` is not on your PATH, the `python -m uvicorn` form above ensures the interpreter-installed entrypoint is used.
+If `uvicorn` is not on your PATH, using `python -m uvicorn` ensures the interpreter-installed entrypoint is used.
 
 Open the automatic API docs after starting the server:
 
-- Swagger UI: `http://127.0.0.1:8001/docs` (or port you used)
+- Swagger UI: `http://127.0.0.1:8001/docs` (or the port you used)
 - Redoc: `http://127.0.0.1:8001/redoc`
 
 ---
 
 ## ✅ Run the automated test script
-Start the server (see previous section). Then, in a separate shell (with the virtualenv activated), run:
 
-```powershell
+Open a second shell with the virtual environment activated, then run:
+
+```bash
 python tests/test_api.py
 ```
 
-The script exercises the endpoints in this order: POST /expenses, GET /expenses, GET /expenses/category/{category}, GET /expenses/total, GET /expenses/total/{category}, DELETE /expenses/{id}, and final GET /expenses to confirm deletion.
+This test script performs these steps:
+
+1. Add an expense with POST `/expenses`
+2. Retrieve all expenses with GET `/expenses`
+3. Filter expenses by category with GET `/expenses/category/{category}`
+4. Retrieve total expenses with GET `/expenses/total`
+5. Retrieve total by category with GET `/expenses/total/{category}`
+6. Delete the expense with DELETE `/expenses/{id}`
+7. Confirm deletion with GET `/expenses`
 
 ---
 
@@ -142,22 +177,13 @@ curl http://127.0.0.1:8001/expenses/total
 ---
 
 ## ⚠️ Notes & Troubleshooting
-- The app stores data in `expenses.json` in the project root. If that file is missing or corrupted the service will initialize/repair it as an empty list.
-- If you see JSON serialization errors about `date`, a fix is included: `src/app/storage.py` and `app/storage.py` use `json.dump(..., default=str)` to persist date values as strings.
-- If the server fails to bind to port 8000, either stop the other process or start on another port (e.g. `--port 8001`).
+- The app stores data in `expenses.json` in the project root. If that file is missing or corrupted the service will initialize or repair it as an empty list.
+- If `uvicorn` fails to start on port 8000 or 8001, use a different free port with `--port <port>`.
+- If you need to reset stored expense data, stop the server and replace `expenses.json` with `[]`.
 
 ---
 
-## 🧾 License
-MIT
+ 
 
----
-
-If you'd like, I can also:
-- Add a GitHub Actions workflow to run `tests/test_api.py` on push
-- Add a `Dockerfile` and `docker-compose.yml` for containerized runs
-- Add a screenshot of Swagger UI and embed it in this README
-
-Choose one and I'll implement it next.
 
 
